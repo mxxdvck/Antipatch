@@ -1,4 +1,4 @@
-<p align="center">
+﻿<p align="center">
   <img src="assets/icon.png" width="88" alt="">
 </p>
 
@@ -6,29 +6,29 @@
 
 <p align="center">
   A tiny local patch for Google Antigravity that removes the<br>
-  “Your current account is not eligible” wall.
+  вЂњYour current account is not eligibleвЂќ wall.
 </p>
 
 <p align="center">
-  <b>English</b> · <a href="README.ru.md">Русский</a>
+  <b>English</b> В· <a href="README.ru.md">Р СѓСЃСЃРєРёР№</a>
 </p>
 
 <p align="center">
   <a href="https://github.com/mxxdvck/antipatch/releases/latest"><img src="https://img.shields.io/github/v/release/mxxdvck/antipatch?style=flat-square" alt="Release"></a>
   <img src="https://img.shields.io/badge/platform-Windows%2010%2F11-0078D6?style=flat-square" alt="Windows">
-  <img src="https://img.shields.io/badge/size-~10%20KB-brightgreen?style=flat-square" alt="Size">
+  <img src="https://img.shields.io/badge/size-~47%20KB-brightgreen?style=flat-square" alt="Size">
   <img src="https://img.shields.io/badge/license-MIT-blue?style=flat-square" alt="MIT">
 </p>
 
 ## Why
 
-Antigravity checks account eligibility on the client. When the check fails, the app stops at the “not eligible” screen before you can use it. Antipatch removes that local gate.
+Antigravity checks account eligibility on the client. When the check fails, the app stops at the вЂњnot eligibleвЂќ screen before you can use it. Antipatch removes that local gate.
 
 ## What it does
 
 Antipatch changes **23 occurrences** of the string `ineligible` to `inexigible` inside `language_server.exe`. The client no longer recognises the ineligibility payload and continues to the normal UI.
 
-- Single ~10 KB executable, no installer
+- Single ~47 KB executable, no installer
 - No network code, no proxy, no DNS, no telemetry
 - Does not change your IP
 - Does not need administrator rights
@@ -84,7 +84,7 @@ The language server uses these strings to parse the account eligibility response
 ## Safety
 
 - **No network.** The executable never opens a socket.
-- **No admin.** It writes only to the current user’s Antigravity folder.
+- **No admin.** It writes only to the current userвЂ™s Antigravity folder.
 - **No background service.** It runs, patches, launches and exits.
 - **Auditable.** The whole tool is one C# file in [`src/Antipatch.cs`](src/Antipatch.cs).
 - **Reversible.** `--restore` puts the original strings back.
