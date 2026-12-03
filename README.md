@@ -14,7 +14,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/mxxdvck/antipatch/releases/latest"><img src="https://img.shields.io/github/v/release/mxxdvck/antipatch?style=flat-square" alt="Release"></a>
+  <a href="https://github.com/mxxdvck/Antipatch/releases/latest"><img src="https://img.shields.io/github/v/release/mxxdvck/Antipatch?style=flat-square" alt="Release"></a>
   <img src="https://img.shields.io/badge/platform-Windows%2010%2F11-0078D6?style=flat-square" alt="Windows">
   <img src="https://img.shields.io/badge/size-~56%20KB-brightgreen?style=flat-square" alt="Size">
   <img src="https://img.shields.io/badge/license-MIT-blue?style=flat-square" alt="MIT">
@@ -39,7 +39,7 @@ Antipatch меняет **23 вхождения** строки `ineligible` на 
 
 ## Скачать
 
-Последний `Antipatch.exe` — в [Releases](https://github.com/mxxdvck/antipatch/releases/latest). К каждому релизу приложен SHA256.
+Последний `Antipatch.exe` — в [Releases](https://github.com/mxxdvck/Antipatch/releases/latest). К каждому релизу приложен SHA256.
 
 ## Фоновый режим (рекомендуется)
 
