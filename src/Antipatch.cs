@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
+using System.Reflection;
 using System.Runtime.InteropServices;
 using System.Text;
 using System.Windows.Forms;
@@ -10,7 +11,7 @@ using Microsoft.Win32;
 static class Program
 {
     const string ProductName = "Antipatch";
-    const string ProductVersion = "1.0.0";
+    const string ProductVersion = "1.0.1";
 
     const int ExitOk = 0;
     const int ExitError = 1;
@@ -36,6 +37,7 @@ static class Program
         bool restore = false;
         bool noLaunch = false;
         bool check = false;
+        bool shortcut = false;
         string appArg = null;
 
         for (int i = 0; i < args.Length; i++)
@@ -44,6 +46,7 @@ static class Program
             if (a == "--restore") restore = true;
             else if (a == "--no-launch") noLaunch = true;
             else if (a == "--check") check = true;
+            else if (a == "--shortcut") shortcut = true;
             else if (a == "--silent") Silent = true;
             else if (a == "--app" && i + 1 < args.Length) appArg = args[++i];
             else if (a == "--version")
@@ -70,6 +73,14 @@ static class Program
 
             if (dirs.Count == 0)
                 return Fail("Antigravity not found. Install Antigravity first.", ExitNotFound);
+
+            if (shortcut)
+            {
+                foreach (string dir in dirs)
+                    CreateShortcut(dir);
+
+                return ExitOk;
+            }
 
             int result = ExitOk;
             bool launched = false;
@@ -117,7 +128,13 @@ static class Program
         if (check)
         {
             string state = nOrig > 0 ? "not patched" : (nPatch > 0 ? "patched" : "unsupported");
-            Say(dir + ": " + state + " (ineligible=" + nOrig + ", inexigible=" + nPatch + ")");
+            string ver = "";
+            try { ver = FileVersionInfo.GetVersionInfo(exe).FileVersion; }
+            catch { }
+            if (ver == null) ver = "";
+
+            Say(dir + ": " + state + " (ineligible=" + nOrig + ", inexigible=" + nPatch + ")"
+                + (ver.Length > 0 ? " Antigravity " + ver : ""));
             return (nOrig > 0 || nPatch > 0) ? ExitOk : ExitUnsupported;
         }
 
@@ -315,6 +332,59 @@ static class Program
         catch { }
     }
 
+    static void CreateShortcut(string appDir)
+    {
+        string appExe = Path.Combine(appDir, "Antigravity.exe");
+        string target = Application.ExecutablePath;
+
+        string stableDir = Path.Combine(
+            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Antipatch");
+        string stableExe = Path.Combine(stableDir, "Antipatch.exe");
+
+        try
+        {
+            if (!string.Equals(Path.GetFullPath(target), Path.GetFullPath(stableExe), StringComparison.OrdinalIgnoreCase))
+            {
+                Directory.CreateDirectory(stableDir);
+                File.Copy(target, stableExe, true);
+                target = stableExe;
+            }
+        }
+        catch
+        {
+            target = Application.ExecutablePath;
+        }
+
+        string name = "Antigravity (Antipatch).lnk";
+        string[] folders =
+        {
+            Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory),
+            Environment.GetFolderPath(Environment.SpecialFolder.Programs)
+        };
+
+        Type shellType = Type.GetTypeFromProgID("WScript.Shell");
+        if (shellType == null)
+            throw new Exception("WScript.Shell is not available.");
+
+        object shell = Activator.CreateInstance(shellType);
+
+        foreach (string folder in folders)
+        {
+            if (string.IsNullOrEmpty(folder)) continue;
+
+            string lnk = Path.Combine(folder, name);
+            object sc = shellType.InvokeMember("CreateShortcut", BindingFlags.InvokeMethod, null, shell, new object[] { lnk });
+            Type t = sc.GetType();
+            t.InvokeMember("TargetPath", BindingFlags.SetProperty, null, sc, new object[] { target });
+            t.InvokeMember("WorkingDirectory", BindingFlags.SetProperty, null, sc, new object[] { appDir });
+            t.InvokeMember("IconLocation", BindingFlags.SetProperty, null, sc, new object[] { appExe + ",0" });
+            t.InvokeMember("Description", BindingFlags.SetProperty, null, sc, new object[] { "Antipatch - launch Antigravity patched" });
+            t.InvokeMember("Save", BindingFlags.InvokeMethod, null, sc, null);
+
+            Say("Shortcut: " + lnk);
+        }
+    }
+
     static void PrintHelp()
     {
         Console.WriteLine(ProductName + " " + ProductVersion);
@@ -327,6 +397,7 @@ static class Program
         Console.WriteLine("  Antipatch.exe --restore       Restore original strings");
         Console.WriteLine("  Antipatch.exe --no-launch     Patch without launching");
         Console.WriteLine("  Antipatch.exe --silent        Do not show message boxes");
+        Console.WriteLine("  Antipatch.exe --shortcut      Create an 'Antigravity (Antipatch)' shortcut");
         Console.WriteLine("  Antipatch.exe --app <dir>     Use a specific install folder");
         Console.WriteLine("  Antipatch.exe --version       Show version");
         Console.WriteLine();

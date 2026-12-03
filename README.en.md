@@ -16,7 +16,7 @@
 <p align="center">
   <a href="https://github.com/mxxdvck/antipatch/releases/latest"><img src="https://img.shields.io/github/v/release/mxxdvck/antipatch?style=flat-square" alt="Release"></a>
   <img src="https://img.shields.io/badge/platform-Windows%2010%2F11-0078D6?style=flat-square" alt="Windows">
-  <img src="https://img.shields.io/badge/size-~47%20KB-brightgreen?style=flat-square" alt="Size">
+  <img src="https://img.shields.io/badge/size-~48%20KB-brightgreen?style=flat-square" alt="Size">
   <img src="https://img.shields.io/badge/license-MIT-blue?style=flat-square" alt="MIT">
 </p>
 
@@ -28,7 +28,7 @@ Antigravity checks account eligibility on the client. When the check fails, the 
 
 Antipatch changes **23 occurrences** of the string `ineligible` to `inexigible` inside `language_server.exe`. The client no longer recognises the ineligibility payload and continues to the normal UI.
 
-- Single ~47 KB executable, no installer
+- Single ~48 KB executable, no installer
 - No network code, no proxy, no DNS, no telemetry
 - Does not change your IP
 - Does not need administrator rights
@@ -46,6 +46,8 @@ Grab the latest `Antipatch.exe` from [Releases](https://github.com/mxxdvck/antip
 
 To keep the patch after Antigravity updates, use `Antipatch.exe` as your Antigravity shortcut. Every launch checks the file and re-applies the patch if an update replaced it.
 
+Run `Antipatch.exe --shortcut` once. It copies itself to `%LOCALAPPDATA%\Antipatch` and creates an **Antigravity (Antipatch)** shortcut on the Desktop and in the Start Menu. Launch Antigravity through that shortcut; the downloaded file can be deleted afterwards.
+
 ## Restore
 
 ```text
@@ -58,10 +60,11 @@ The app must be closed.
 
 ```text
 Antipatch.exe                 Patch if needed and launch Antigravity
-Antipatch.exe --check         Show patch status
+Antipatch.exe --check         Show patch status and the Antigravity version
 Antipatch.exe --restore       Restore original strings
 Antipatch.exe --no-launch     Patch without launching
 Antipatch.exe --silent        Do not show message boxes
+Antipatch.exe --shortcut      Create an "Antigravity (Antipatch)" shortcut
 Antipatch.exe --app <dir>     Use a specific install folder
 Antipatch.exe --version       Show version
 Antipatch.exe --help          Show help

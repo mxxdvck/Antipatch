@@ -16,7 +16,7 @@
 <p align="center">
   <a href="https://github.com/mxxdvck/antipatch/releases/latest"><img src="https://img.shields.io/github/v/release/mxxdvck/antipatch?style=flat-square" alt="Release"></a>
   <img src="https://img.shields.io/badge/platform-Windows%2010%2F11-0078D6?style=flat-square" alt="Windows">
-  <img src="https://img.shields.io/badge/size-~10%20KB-brightgreen?style=flat-square" alt="Size">
+  <img src="https://img.shields.io/badge/size-~48%20KB-brightgreen?style=flat-square" alt="Size">
   <img src="https://img.shields.io/badge/license-MIT-blue?style=flat-square" alt="MIT">
 </p>
 
@@ -28,7 +28,7 @@ Antigravity проверяет доступность аккаунта на ст
 
 Antipatch меняет **23 вхождения** строки `ineligible` на `inexigible` в файле `language_server.exe`. Клиент перестаёт распознавать ответ о недоступности и открывает обычный интерфейс.
 
-- Один файл ~47 КБ, без установщика
+- Один файл ~48 КБ, без установщика
 - Нет сетевого кода, прокси, DNS и телеметрии
 - Не меняет IP
 - Не требует прав администратора
@@ -46,6 +46,8 @@ Antipatch меняет **23 вхождения** строки `ineligible` на 
 
 Чтобы патч возвращался после обновлений Antigravity, используй `Antipatch.exe` как ярлык для запуска. При каждом запуске он проверяет файл и заново применяет патч, если обновление заменило его.
 
+Один раз запусти `Antipatch.exe --shortcut`: он скопирует себя в `%LOCALAPPDATA%\Antipatch` и создаст ярлык **Antigravity (Antipatch)** на рабочем столе и в меню Пуск. Дальше запускай Antigravity через этот ярлык — скачанный файл можно удалить.
+
 ## Откат
 
 ```text
@@ -58,10 +60,11 @@ Antigravity должен быть закрыт.
 
 ```text
 Antipatch.exe                 Патч (если нужно) и запуск Antigravity
-Antipatch.exe --check         Показать состояние патча
+Antipatch.exe --check         Показать состояние патча и версию Antigravity
 Antipatch.exe --restore       Вернуть оригинальные строки
 Antipatch.exe --no-launch     Патч без запуска приложения
 Antipatch.exe --silent        Без окон с сообщениями
+Antipatch.exe --shortcut      Создать ярлык "Antigravity (Antipatch)"
 Antipatch.exe --app <dir>     Указать папку установки
 Antipatch.exe --version       Показать версию
 Antipatch.exe --help          Показать справку
