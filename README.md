@@ -5,111 +5,111 @@
 <h1 align="center">Antipatch</h1>
 
 <p align="center">
-  A tiny local patch for Google Antigravity that removes the<br>
-  вЂњYour current account is not eligibleвЂќ wall.
+  Крошечный локальный патч для Google Antigravity, который убирает<br>
+  экран «Your current account is not eligible».
 </p>
 
 <p align="center">
-  <b>English</b> В· <a href="README.ru.md">Р СѓСЃСЃРєРёР№</a>
+  <b>Русский</b> · <a href="README.en.md">English</a>
 </p>
 
 <p align="center">
   <a href="https://github.com/mxxdvck/antipatch/releases/latest"><img src="https://img.shields.io/github/v/release/mxxdvck/antipatch?style=flat-square" alt="Release"></a>
   <img src="https://img.shields.io/badge/platform-Windows%2010%2F11-0078D6?style=flat-square" alt="Windows">
-  <img src="https://img.shields.io/badge/size-~47%20KB-brightgreen?style=flat-square" alt="Size">
+  <img src="https://img.shields.io/badge/size-~10%20KB-brightgreen?style=flat-square" alt="Size">
   <img src="https://img.shields.io/badge/license-MIT-blue?style=flat-square" alt="MIT">
 </p>
 
-## Why
+## Зачем
 
-Antigravity checks account eligibility on the client. When the check fails, the app stops at the вЂњnot eligibleвЂќ screen before you can use it. Antipatch removes that local gate.
+Antigravity проверяет доступность аккаунта на стороне клиента. Если проверка не проходит, приложение останавливается на экране «not eligible» и дальше не пускает. Antipatch убирает этот локальный барьер.
 
-## What it does
+## Что делает
 
-Antipatch changes **23 occurrences** of the string `ineligible` to `inexigible` inside `language_server.exe`. The client no longer recognises the ineligibility payload and continues to the normal UI.
+Antipatch меняет **23 вхождения** строки `ineligible` на `inexigible` в файле `language_server.exe`. Клиент перестаёт распознавать ответ о недоступности и открывает обычный интерфейс.
 
-- Single ~47 KB executable, no installer
-- No network code, no proxy, no DNS, no telemetry
-- Does not change your IP
-- Does not need administrator rights
-- Reversible with one command
+- Один файл ~47 КБ, без установщика
+- Нет сетевого кода, прокси, DNS и телеметрии
+- Не меняет IP
+- Не требует прав администратора
+- Откатывается одной командой
 
-## Download
+## Скачать
 
-Grab the latest `Antipatch.exe` from [Releases](https://github.com/mxxdvck/antipatch/releases/latest). Every release ships with a SHA256 file.
+Последний `Antipatch.exe` — в [Releases](https://github.com/mxxdvck/antipatch/releases/latest). К каждому релизу приложен SHA256.
 
-## Use
+## Как пользоваться
 
-1. Close Antigravity.
-2. Run `Antipatch.exe`.
-3. It patches the app and launches it.
+1. Закрыть Antigravity.
+2. Запустить `Antipatch.exe`.
+3. Патч применится, Antigravity запустится.
 
-To keep the patch after Antigravity updates, use `Antipatch.exe` as your Antigravity shortcut. Every launch checks the file and re-applies the patch if an update replaced it.
+Чтобы патч возвращался после обновлений Antigravity, используй `Antipatch.exe` как ярлык для запуска. При каждом запуске он проверяет файл и заново применяет патч, если обновление заменило его.
 
-## Restore
+## Откат
 
 ```text
 Antipatch.exe --restore
 ```
 
-The app must be closed.
+Antigravity должен быть закрыт.
 
 ## CLI
 
 ```text
-Antipatch.exe                 Patch if needed and launch Antigravity
-Antipatch.exe --check         Show patch status
-Antipatch.exe --restore       Restore original strings
-Antipatch.exe --no-launch     Patch without launching
-Antipatch.exe --silent        Do not show message boxes
-Antipatch.exe --app <dir>     Use a specific install folder
-Antipatch.exe --version       Show version
-Antipatch.exe --help          Show help
+Antipatch.exe                 Патч (если нужно) и запуск Antigravity
+Antipatch.exe --check         Показать состояние патча
+Antipatch.exe --restore       Вернуть оригинальные строки
+Antipatch.exe --no-launch     Патч без запуска приложения
+Antipatch.exe --silent        Без окон с сообщениями
+Antipatch.exe --app <dir>     Указать папку установки
+Antipatch.exe --version       Показать версию
+Antipatch.exe --help          Показать справку
 ```
 
-Exit codes: `0` ok, `1` error, `2` Antigravity not found, `3` unsupported version, `4` Antigravity is running.
+Коды выхода: `0` успех, `1` ошибка, `2` Antigravity не найден, `3` неподдерживаемая версия, `4` Antigravity запущен.
 
-Log: `%LOCALAPPDATA%\Antipatch\patch.log`
+Лог: `%LOCALAPPDATA%\Antipatch\patch.log`
 
-## How it works
+## Как это работает
 
 ```text
-before   ineligible
-after    inexigible
-         ^ first l -> x
+было    ineligible
+стало   inexigible
+        ^ первая l -> x
 ```
 
-The language server uses these strings to parse the account eligibility response. Once the client cannot match them, the ineligible branch is never taken and the app opens normally. No machine code is rewritten, no external service is involved.
+Language server использует эти строки, чтобы разобрать ответ о доступности аккаунта. Когда клиент не может их сопоставить, ветка «не положено» не срабатывает и приложение открывается как обычно. Машинный код не переписывается, внешние сервисы не задействованы.
 
-## Safety
+## Безопасность
 
-- **No network.** The executable never opens a socket.
-- **No admin.** It writes only to the current userвЂ™s Antigravity folder.
-- **No background service.** It runs, patches, launches and exits.
-- **Auditable.** The whole tool is one C# file in [`src/Antipatch.cs`](src/Antipatch.cs).
-- **Reversible.** `--restore` puts the original strings back.
+- **Нет сети.** Исполняемый файл не открывает сокеты.
+- **Без админа.** Пишет только в папку Antigravity текущего пользователя.
+- **Без фоновых служб.** Запустился, пропатчил, запустил приложение и вышел.
+- **Проверяемо.** Весь инструмент — один файл C#: [`src/Antipatch.cs`](src/Antipatch.cs).
+- **Обратимо.** `--restore` возвращает исходные строки.
 
-## Build
+## Сборка
 
-Requirements: Windows 10/11 and .NET Framework 4.x (built into Windows).
+Нужны Windows 10/11 и .NET Framework 4.x (встроен в Windows).
 
 ```powershell
 ./build.ps1
 ```
 
-The executable is written to `dist\Antipatch.exe`.
+Готовый файл появится в `dist\Antipatch.exe`.
 
-## Notes
+## Заметки
 
-- Windows Defender may warn about an unsigned executable. Build it yourself or verify the SHA256 from the release.
-- Antipatch patches every Antigravity installation it finds, including extra copies listed in the registry.
-- If a future Antigravity build changes the marker strings, the tool reports `Patch markers not found` instead of touching the file. The log shows exactly what happened.
-- Antipatch does not change your IP and is not a VPN. If your network blocks Google, use your own VPN separately.
+- Windows Defender может ругаться на неподписанный exe. Собери сам или сверь SHA256 из релиза.
+- Antipatch патчит все найденные установки Antigravity, включая копии из реестра.
+- Если будущая версия Antigravity сменит строки, инструмент напишет `Patch markers not found` и не тронет файл. В логе будет видно, что произошло.
+- Antipatch не меняет IP и не является VPN. Если сеть блокирует Google — используй свой VPN отдельно.
 
-## Disclaimer
+## Дисклеймер
 
-Antipatch is an unofficial community tool. It is not affiliated with, endorsed by, or supported by Google. Antigravity is a trademark of Google LLC. Use at your own risk.
+Antipatch — неофициальный инструмент сообщества. Он не связан с Google, не одобрен и не поддерживается ей. Antigravity — торговая марка Google LLC. Используй на свой риск.
 
-## License
+## Лицензия
 
 MIT
