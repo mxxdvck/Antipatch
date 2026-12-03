@@ -13,7 +13,7 @@ using Microsoft.Win32;
 static class Program
 {
     const string ProductName = "Antipatch";
-    const string ProductVersion = "1.1.0";
+    const string ProductVersion = "1.0.0";
 
     const int ExitOk = 0;
     const int ExitError = 1;
