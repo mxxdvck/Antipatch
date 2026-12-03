@@ -57,6 +57,15 @@ Antipatch меняет 23 вхождения строки `ineligible` на `ine
 
 Без сети, без прокси, без телеметрии и без смены IP. Один файл C#: [`src/Antipatch.cs`](src/Antipatch.cs).
 
+## Сборка (необязательно)
+
+Из корня репозитория, без PowerShell:
+
+```bat
+if not exist dist mkdir dist
+%WINDIR%\Microsoft.NET\Framework64\v4.0.30319\csc.exe /target:winexe /out:dist\Antipatch.exe /win32icon:assets\icon.ico /r:System.Windows.Forms.dll /r:System.Drawing.dll src\Antipatch.cs src\AssemblyInfo.cs
+```
+
 ## Вопросы
 
 - **Нужно ли запускать после перезагрузки?** Нет, патч уже в файле.

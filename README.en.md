@@ -57,6 +57,15 @@ Antipatch changes 23 occurrences of the string `ineligible` to `inexigible` insi
 
 No network, no proxy, no telemetry, no IP changes. One C# file: [`src/Antipatch.cs`](src/Antipatch.cs).
 
+## Build (optional)
+
+From the repo root, no PowerShell:
+
+```bat
+if not exist dist mkdir dist
+%WINDIR%\Microsoft.NET\Framework64\v4.0.30319\csc.exe /target:winexe /out:dist\Antipatch.exe /win32icon:assets\icon.ico /r:System.Windows.Forms.dll /r:System.Drawing.dll src\Antipatch.cs src\AssemblyInfo.cs
+```
+
 ## FAQ
 
 - **Do I need to run it after a reboot?** No, the patch is already in the file.
