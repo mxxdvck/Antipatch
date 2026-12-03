@@ -16,9 +16,12 @@
 <p align="center">
   <a href="https://github.com/mxxdvck/antipatch/releases/latest"><img src="https://img.shields.io/github/v/release/mxxdvck/antipatch?style=flat-square" alt="Release"></a>
   <img src="https://img.shields.io/badge/platform-Windows%2010%2F11-0078D6?style=flat-square" alt="Windows">
-  <img src="https://img.shields.io/badge/size-~48%20KB-brightgreen?style=flat-square" alt="Size">
+  <img src="https://img.shields.io/badge/size-~56%20KB-brightgreen?style=flat-square" alt="Size">
   <img src="https://img.shields.io/badge/license-MIT-blue?style=flat-square" alt="MIT">
 </p>
+
+> **Нужно ли запускать после каждой перезагрузки?**
+> Нет. Патч хранится в файле. После обновления Antigravity — да, но если один раз выполнить `Antipatch.exe --install`, всё происходит само.
 
 ## Зачем
 
@@ -28,7 +31,7 @@ Antigravity проверяет доступность аккаунта на ст
 
 Antipatch меняет **23 вхождения** строки `ineligible` на `inexigible` в файле `language_server.exe`. Клиент перестаёт распознавать ответ о недоступности и открывает обычный интерфейс.
 
-- Один файл ~48 КБ, без установщика
+- Один файл ~56 КБ, без установщика
 - Нет сетевого кода, прокси, DNS и телеметрии
 - Не меняет IP
 - Не требует прав администратора
@@ -38,15 +41,32 @@ Antipatch меняет **23 вхождения** строки `ineligible` на 
 
 Последний `Antipatch.exe` — в [Releases](https://github.com/mxxdvck/antipatch/releases/latest). К каждому релизу приложен SHA256.
 
-## Как пользоваться
+## Фоновый режим (рекомендуется)
+
+Один раз:
+
+```text
+Antipatch.exe --install
+```
+
+Что произойдёт:
+
+- Antipatch скопируется в `%LOCALAPPDATA%\Antipatch`;
+- создастся ярлык в автозагрузке;
+- в трее запустится watcher;
+- после каждого обновления Antigravity он сам вернёт патч.
+
+Больше ничего нажимать не нужно: патч сохраняется и между перезагрузками.
+
+Убрать: `Antipatch.exe --uninstall`. Проверить: `Antipatch.exe --status`.
+
+## Разовый запуск
 
 1. Закрыть Antigravity.
 2. Запустить `Antipatch.exe`.
 3. Патч применится, Antigravity запустится.
 
-Чтобы патч возвращался после обновлений Antigravity, используй `Antipatch.exe` как ярлык для запуска. При каждом запуске он проверяет файл и заново применяет патч, если обновление заменило его.
-
-Один раз запусти `Antipatch.exe --shortcut`: он скопирует себя в `%LOCALAPPDATA%\Antipatch` и создаст ярлык **Antigravity (Antipatch)** на рабочем столе и в меню Пуск. Дальше запускай Antigravity через этот ярлык — скачанный файл можно удалить.
+Если не хочешь фон, но хочешь автопатч при запуске — выполни `Antipatch.exe --shortcut` и запускай Antigravity через ярлык **Antigravity (Antipatch)**.
 
 ## Откат
 
@@ -65,6 +85,10 @@ Antipatch.exe --restore       Вернуть оригинальные строк
 Antipatch.exe --no-launch     Патч без запуска приложения
 Antipatch.exe --silent        Без окон с сообщениями
 Antipatch.exe --shortcut      Создать ярлык "Antigravity (Antipatch)"
+Antipatch.exe --install       Поставить фоновый watcher (автозапуск при входе)
+Antipatch.exe --uninstall     Убрать фоновый watcher
+Antipatch.exe --status        Показать статус фонового watcher
+Antipatch.exe --watch         Запустить watcher (используется --install)
 Antipatch.exe --app <dir>     Указать папку установки
 Antipatch.exe --version       Показать версию
 Antipatch.exe --help          Показать справку
@@ -72,7 +96,7 @@ Antipatch.exe --help          Показать справку
 
 Коды выхода: `0` успех, `1` ошибка, `2` Antigravity не найден, `3` неподдерживаемая версия, `4` Antigravity запущен.
 
-Лог: `%LOCALAPPDATA%\Antipatch\patch.log`
+Лог: `%LOCALAPPDATA%\Antipatch\patch.log`, для фонового режима — ещё `watch.log`.
 
 ## Как это работает
 
@@ -88,7 +112,8 @@ Language server использует эти строки, чтобы разоб�
 
 - **Нет сети.** Исполняемый файл не открывает сокеты.
 - **Без админа.** Пишет только в папку Antigravity текущего пользователя.
-- **Без фоновых служб.** Запустился, пропатчил, запустил приложение и вышел.
+- **Без фона по умолчанию.** Обычный запуск: проверил, пропатчил, запустил, вышел.
+- **Фоновый watcher — по желанию.** Включается `--install`, живёт в трее, в сеть не ходит.
 - **Проверяемо.** Весь инструмент — один файл C#: [`src/Antipatch.cs`](src/Antipatch.cs).
 - **Обратимо.** `--restore` возвращает исходные строки.
 
@@ -108,6 +133,14 @@ Language server использует эти строки, чтобы разоб�
 - Antipatch патчит все найденные установки Antigravity, включая копии из реестра.
 - Если будущая версия Antigravity сменит строки, инструмент напишет `Patch markers not found` и не тронет файл. В логе будет видно, что произошло.
 - Antipatch не меняет IP и не является VPN. Если сеть блокирует Google — используй свой VPN отдельно.
+- Antipatch не обновляет сам себя: это один файл, новая версия скачивается вручную. Для обновлений Antigravity есть фоновый watcher.
+
+## Частые вопросы
+
+- **Нужно ли запускать после перезагрузки?** Нет. Патч уже в файле.
+- **А после обновления Antigravity?** Если стоит `--install` — сам. Если нет — запусти Antipatch.
+- **Он всё время висит в памяти?** Только если включён `--install`. Обычный режим завершается сразу.
+- **Меняет ли IP?** Нет. Это только правка строк в локальном файле.
 
 ## Дисклеймер
 
